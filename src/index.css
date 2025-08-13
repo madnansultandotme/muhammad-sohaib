@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark Tech Portfolio Theme - Electronics Engineering */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Dark Tech Theme Colors */
+    --background: 217 31% 10%;          /* Deep Navy #0A192F */
+    --foreground: 220 23% 80%;          /* Light Blue-White #CCD6F6 */
+    
+    --card: 217 31% 12%;                /* Slightly lighter navy for cards */
+    --card-foreground: 220 23% 80%;    /* Light Blue-White #CCD6F6 */
+    
+    --popover: 217 31% 12%;
+    --popover-foreground: 220 23% 80%;
+    
+    --primary: 174 100% 70%;            /* Neon Cyan #64FFDA */
+    --primary-foreground: 217 31% 10%;  /* Deep Navy for text on cyan */
+    
+    --secondary: 217 31% 15%;           /* Navy Accent #112240 */
+    --secondary-foreground: 220 23% 80%;
+    
+    --muted: 217 31% 15%;
+    --muted-foreground: 217 20% 60%;    /* Soft Gray #8892B0 */
+    
+    --accent: 174 100% 70%;             /* Neon Cyan accent */
+    --accent-foreground: 217 31% 10%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 23% 80%;
+    
+    --border: 217 31% 20%;
+    --input: 217 31% 15%;
+    --ring: 174 100% 70%;
+    
+    /* Tech-specific colors */
+    --tech-glow: 174 100% 70%;          /* Cyan glow */
+    --tech-grid: 217 20% 25%;           /* Grid lines */
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(217 31% 10%), hsl(217 31% 15%));
+    --gradient-accent: linear-gradient(135deg, hsl(174 100% 70%), hsl(174 80% 60%));
+    --gradient-card: linear-gradient(145deg, hsl(217 31% 12%), hsl(217 31% 18%));
+    
+    /* Shadows and effects */
+    --shadow-glow: 0 0 30px hsl(174 100% 70% / 0.3);
+    --shadow-card: 0 10px 30px hsl(217 31% 5% / 0.5);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+}
+
+@layer components {
+  /* Tech Grid Background Effect */
+  .tech-grid-bg {
+    background-image: 
+      linear-gradient(hsl(var(--tech-grid)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--tech-grid)) 1px, transparent 1px);
+    background-size: 50px 50px;
+    position: relative;
+  }
+  
+  .tech-grid-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 0%, hsl(var(--background)) 70%);
+  }
+
+  /* Glowing button variant */
+  .glow-effect {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    transition: var(--transition-smooth);
+  }
+  
+  .glow-effect:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  /* Animated underline for navigation */
+  .nav-link {
+    position: relative;
+    transition: var(--transition-smooth);
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: hsl(var(--primary));
+    transition: var(--transition-smooth);
+  }
+  
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  /* Circuit-like decorative lines */
+  .circuit-lines {
+    position: relative;
+  }
+  
+  .circuit-lines::before,
+  .circuit-lines::after {
+    content: '';
+    position: absolute;
+    background: hsl(var(--primary) / 0.3);
+    z-index: -1;
+  }
+
+  /* Floating animation */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    transition: var(--transition-smooth);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+
+  /* Text gradient effect */
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
